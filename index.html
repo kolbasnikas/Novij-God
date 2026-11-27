@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novij God 🎄</title>
+<style>
+:root {
+  --red:#a83232;
+  --green:#24583b;
+  --gold:#d6aa55;
+  --paper:#fffdf7;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:25px 14px 40px;
+  font-family:Georgia,serif;
+  background:
+    radial-gradient(circle at 10% 10%, #ffffff33 2px,transparent 3px),
+    linear-gradient(145deg,#123c30,#183e31 55%,#7e2727);
+  background-size:40px 40px,auto;
+  color:#28372c;
+}
+main {
+  max-width:1050px;
+  margin:auto;
+  background:var(--paper);
+  border:4px solid var(--gold);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 15px 50px #0005;
+}
+header { text-align:center; }
+h1 {
+  font-size:clamp(40px,8vw,76px);
+  color:var(--red);
+  margin:8px 0;
+  font-style:italic;
+  text-shadow:2px 2px #e5c991;
+}
+.subtitle {
+  color:var(--green);
+  letter-spacing:3px;
+  margin-bottom:20px;
+}
+.decor { font-size:26px; }
+.progress-box {
+  background:#f4ead4;
+  padding:15px;
+  border-radius:14px;
+  margin:22px 0;
+}
+.progress-text {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-weight:bold;
+  flex-wrap:wrap;
+}
+.bar {
+  height:16px;
+  background:#ddd4c2;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.fill {
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#286747,#d2a449);
+  transition:width .3s;
+}
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:18px 0;
+}
+button {
+  border:0;
+  border-radius:10px;
+  padding:11px 18px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+}
+.clear { background:#ead5b7; color:#654523; }
+.reset { background:#a83232; color:white; }
+button:hover { opacity:.85; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.card {
+  background:#fff;
+  border:1px solid #e2d4bb;
+  border-top:5px solid var(--green);
+  border-radius:15px;
+  padding:16px;
+  box-shadow:0 4px 12px #00000008;
+}
+.card h2 {
+  color:var(--green);
+  font-size:21px;
+  margin:0 0 14px;
+}
+.item {
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  padding:10px 4px;
+  border-bottom:1px dashed #e8dfd2;
+  line-height:1.4;
+}
+.item:last-child { border-bottom:none; }
+.item input {
+  accent-color:var(--green);
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  margin-top:2px;
+  cursor:pointer;
+}
+.item.done span {
+  text-decoration:line-through;
+  color:#999;
+}
+.alcohol {
+  grid-column:1/-1;
+  border-top-color:var(--red);
+}
+.weeks {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+}
+.week {
+  background:#faf3e7;
+  border:1px solid #e6d2b0;
+  border-radius:12px;
+  padding:12px;
+}
+.week h3 {
+  text-align:center;
+  color:var(--red);
+  margin:5px 0 10px;
+}
+footer {
+  text-align:center;
+  margin:32px 0 8px;
+  padding:20px;
+  background:var(--red);
+  color:white;
+  border-radius:12px;
+  font-size:24px;
+  font-style:italic;
+}
+.small {
+  text-align:center;
+  color:#777;
+  margin-top:12px;
+  font-size:12px;
+}
+@media(max-width:750px) {
+  .grid { grid-template-columns:1fr; }
+  .weeks { grid-template-columns:1fr 1fr; }
+  .alcohol { grid-column:auto; }
+  main { padding:16px; }
+}
+@media(max-width:400px) {
+  .weeks { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="decor">🎄 ✨ 🎅 ✨ 🎄</div>
+  <h1>Novij God</h1>
+  <div class="subtitle">FESTIVE SHOPPING CHECKLIST</div>
+  <div class="decor">❄️ 🕯️ 🎁 🕯️ ❄️</div>
+</header>
+
+<div class="progress-box">
+  <div class="progress-text">
+    <span id="progressText">0 of 40 completed</span>
+    <span id="percent">0%</span>
+  </div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+
+<div class="buttons">
+  <button class="clear" onclick="clearChecked()">✓ Clear checked</button>
+  <button class="reset" onclick="resetList()">↻ Reset list</button>
+</div>
+
+<div class="grid" id="list"></div>
+
+<footer>The End and Happy New Year! 🎉🥂</footer>
+<div class="small">Made with ❤️ for the New Year</div>
+</main>
+
+<script>
+const sections = [
+{
+ title:"1. Miasnoj salat/ Lososia pod shuboj",
+ items:[
+ "kartoshka (10 kg)",
+ "ogurcy solionije (bolshaja tara)",
+ "Jaica (2 korobki)",
+ "Morkov (3-4 shtuki)",
+ "Luk (15 shtuk) + pojdiot i na miaso ese",
+ "Goroshek",
+ "Kolbasa ( v Maxime 3-4 shtuki)",
+ "Losos (4 shtuki)",
+ "Svekla (1 pachka)",
+ "Majonez Vilnius tradicinis (2 bolshyh plastikovyh banki)",
+ "Ukrop (dlia otvarnoj kartoshki)"
+ ]
+},
+{
+ title:"2. Miaso i vsio dlia nego",
+ items:[
+ "Svinina (20 shtuk, lutshe vsego is LIDL)",
+ "Syr (3 shtuki)",
+ "Pominody (4-5 shtuk)",
+ "Shashlik ( Ja priedu kupliu sam)"
+ ]
+},
+{
+ title:"3. Dopolnitelno",
+ items:[
+ "Krasnije perciki",
+ "1 palocku kolbaski",
+ "Suhariki",
+ "Mandariny",
+ "Vinograd (po vyboru)"
+ ]
+},
+{
+ title:"4. Sup Shiiiii",
+ items:[
+ "Kvashenaja kopusta s tminom",
+ "Salo u tiotki miagkoe",
+ "Salo kapchionoje"
+ ]
+},
+{
+ title:"5. Osvezhytca",
+ items:[
+ "Gazirovanaja voda 6 shtuk",
+ "Sok 2 pachki"
+ ]
+}
+];
+
+const alcohol = [
+ "Shampanskoe","Vodka","Brendi"
+];
+
+const allItems = [];
+sections.forEach((s,i)=>s.items.forEach((item,j)=>
+ allItems.push(`s${i}_${j}`)
+));
+for(let w=0;w<5;w++)
+ alcohol.forEach((item,j)=>allItems.push(`a${w}_${j}`));
+
+let checked = new Set();
+let hidden = new Set();
+
+try {
+ const saved = JSON.parse(localStorage.getItem("novijGodState") || "{}");
+ checked = new Set(saved.checked || []);
+ hidden = new Set(saved.hidden || []);
+} catch(e) {}
+
+function save() {
+ localStorage.setItem("novijGodState",JSON.stringify({
+  checked:[...checked],hidden:[...hidden]
+ }));
+}
+
+function makeItem(id,text) {
+ if(hidden.has(id)) return "";
+ const isChecked=checked.has(id);
+ return `<label class="item ${isChecked?'done':''}">
+ <input type="checkbox" ${isChecked?'checked':''}
+ onchange="toggle('${id}',this.checked)">
+ <span>${text}</span>
+ </label>`;
+}
+
+function toggle(id,value) {
+ if(value) checked.add(id);
+ else checked.delete(id);
+ save();
+ render();
+}
+
+function render() letx: {
+}
+</script>
+</body>
+</html>
